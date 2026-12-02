@@ -63,3 +63,37 @@ old www site (538 clicks) and the current site (402 clicks).
 - **Old-site URLs that now 404:** `/about-saba` (391 impr.), `/listings` (103), `/buy-detail?recordId=…`
   (17 URLs), `/rental-detail?recordId=…` (5 URLs). `/rent`, `/about`, `/buy`, `/sell`, `/contact` resolve.
 - **Land:** only "saba land" (6 impr.). Still no evidence of demand for a land/building guide.
+
+## November 2026 check (export 2026-11-21: 2026-08-20 → 2026-11-19)
+
+Source: GSC Performance export, Web (text-based), last 3 months, saved in `R_E_V/SEO/Search Console/`.
+Totals: 240 clicks, 4,733 impressions. It shares 41 days with the October export; those days match
+exactly, so the two exports are consistent. Because of that overlap, the fair before/after test is
+two equal 50-day windows from the daily chart data:
+
+| Window | Clicks | Impr. | CTR | Avg pos. (impr.-weighted) |
+|---|---|---|---|---|
+| 1 Jul – 19 Aug 2026 (before) | 110 | 2,239 | 4.91% | 16.2 |
+| 1 Oct – 19 Nov 2026 (after) | 135 | 2,830 | 4.77% | 9.6 |
+
+Clicks +23%, impressions +26%, CTR flat. Monthly: Oct 83 / 1,535; Nov 1–19 52 / 1,295 (68 impr./day,
+the highest of the year). Some of the gain may be seasonal.
+
+Page changes (3-month export vs the October 3-month export; windows overlap, so changes are muted):
+
+- `/rent/`: 14 → 24 clicks, pos. 29.2 → 20.1. New `/blog/renting-on-saba/`: 14 clicks, 248 impr., pos. 8.4.
+  "saba vacation rentals" pos. 21 → 8.4.
+- `/buy/`: pos. 19.2 → 12.2 after the retitle (13 clicks both times).
+- `/blog/cost-of-living-on-saba/`: still the top content page, 1,144 impr., pos. 5.3.
+- Listing pages rising: Daphne Cottage 3 → 9 clicks, Cats Eye 5 → 6, Iguana Rock 1 → 3.
+- Homepage: 96 clicks / 1,037 impr. (pos. 10.5). A stray `www.` row (1 impr.) also appears.
+- `/wonen-op-saba/`: 27 impr., pos. 8.6, but the query "wonen op saba" is still at pos. 59.7.
+
+Still weak: "saba caribbean real estate" 105 impr., pos. 21.7, 0 clicks; `/contact/` pos. 40; `/sell/`
+pos. 28; the Statia Day post 55 impr., 0 clicks; the old `property-detail.html?id=view-villa` URL still
+shows (17 impr.).
+
+**New opportunity:** "bonaire vs st. eustatius for buying property" became the top query by impressions
+(216, pos. 5.5, 0 clicks), served by the Statia buying guide. Answered by the December 2026 post
+`/blog/bonaire-vs-st-eustatius-vs-saba/`, which the Statia guide now links to. Re-check its query
+position in the next export.
