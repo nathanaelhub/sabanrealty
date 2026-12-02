@@ -31,7 +31,8 @@
   <link rel="canonical" href="https://sabanrealty.com/">
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +80,8 @@
     "sameAs": [
       "https://www.facebook.com/SabaIslandRealEstate",
       "https://www.youtube.com/@sabanrealty",
-      "https://www.instagram.com/sabanrealty/"
+      "https://www.instagram.com/sabanrealty/",
+      "https://www.google.com/search?kgmid=/g/11zy17s84f"
     ],
     "openingHoursSpecification": [
       {
@@ -116,7 +118,8 @@
     "sameAs": [
       "https://www.facebook.com/SabaIslandRealEstate",
       "https://www.youtube.com/@sabanrealty",
-      "https://www.instagram.com/sabanrealty/"
+      "https://www.instagram.com/sabanrealty/",
+      "https://www.google.com/search?kgmid=/g/11zy17s84f"
     ]
   }
   </script>
@@ -181,7 +184,7 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
       </svg>
-      <span>Saba &middot; Dutch Caribbean</span>
+      <span>Saba &middot; Caribbean Netherlands</span>
     </div>
 
     <div class="hero-title-wrap">
@@ -350,8 +353,8 @@
   <section class="section" style="background: var(--color-sand);">
     <div class="container">
       <div class="section-header fade-in">
-        <h2>Browse Properties</h2>
-        <p>Find your perfect Caribbean retreat from our curated selection</p>
+        <h2>Saba Island Real Estate</h2>
+        <p>Browse homes, villas, and land for sale on Saba, plus vacation rentals, from Saban Realty, your RE/MAX partner on the island</p>
       </div>
       
       <!-- Filter Bar -->
@@ -440,7 +443,7 @@
     fetch('/data/listings.json')
       .then(r => r.json())
       .then(data => {
-        const featuredIds = ['villa-frangipani-statia', 'view-villa', 'treasured-horseshoe-property'];
+        const featuredIds = ['scenery-trail-land', 'villa-frangipani-statia', 'view-villa'];
         const all = data.properties || [];
         const listings = featuredIds.map(id => all.find(p => p.id === id)).filter(Boolean);
         const grid = document.getElementById('homePropertyGrid');
@@ -500,7 +503,7 @@
 
           card.innerHTML = `
             <div class="property-image">
-              <img src="${property.images[0]}" alt="${property.title}" loading="lazy">
+              <img src="${property.images[0].replace('.r2.dev/', '.r2.dev/thumbs/')}" onerror="this.onerror=null;this.src='${property.images[0]}'" alt="${property.title}" loading="lazy">
               ${statusOverlay}
               ${newOverlay}
               ${featuredOverlay}
@@ -749,17 +752,21 @@
           <span class="almanac-label">Mt&nbsp;Scenery summit</span>
         </div>
         <div class="almanac-item">
-          <span class="almanac-num">1,933</span>
+          <span class="almanac-num">2,270</span>
           <span class="almanac-label">island residents</span>
         </div>
         <div class="almanac-item">
-          <span class="almanac-num">Dutch</span>
-          <span class="almanac-label">Caribbean Netherlands</span>
+          <span class="almanac-num">1,312<span class="almanac-unit">ft</span></span>
+          <span class="almanac-label">airport runway &middot; St&nbsp;Barths has 2,100</span>
+        </div>
+        <div class="almanac-item">
+          <span class="almanac-num almanac-num--text">Caribbean Netherlands</span>
+          <span class="almanac-label">special municipality</span>
         </div>
       </div>
 
       <p class="almanac-footnote fade-in">
-        No high-rises, no casinos, no chain hotels. Four villages tucked into the green hills of the Dutch Caribbean &mdash;
+        No high-rises, no casinos, no chain hotels. Four villages tucked into the green hills of the Caribbean Netherlands &mdash;
         and a dozen properties for sale at any given time.
         <a href="/about/">More about the island &rarr;</a>
       </p>
@@ -838,6 +845,7 @@
           <ul class="footer-links">
             <li><a href="/about/">About Us</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li><a href="/wonen-op-saba/" lang="nl" hreflang="nl">Nederlands</a></li>
           </ul>
         </div>
 
