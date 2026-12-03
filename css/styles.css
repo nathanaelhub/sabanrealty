@@ -3323,6 +3323,7 @@ p {
   color: var(--color-text-light);
 }
 
+.blog-card h2,
 .blog-card h3 {
   font-size: 1.2rem;
   line-height: 1.3;
