@@ -215,6 +215,8 @@
       line-height: 1.7;
     }
     .property-features {
+      display: block;          /* override the flex .property-features in styles.css (heading stacks above the list) */
+      align-self: start;       /* don't stretch to the description column's height — hug the content */
       background: var(--color-white);
       padding: 2rem;
       border-radius: var(--radius-lg);
@@ -229,6 +231,7 @@
       padding: 0;
       display: grid;
       gap: 0.75rem;
+      align-content: start;    /* keep rows at their natural height; never stretch to fill a tall card */
     }
     .features-list li {
       display: flex;
