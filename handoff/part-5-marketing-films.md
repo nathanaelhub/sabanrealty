@@ -11,7 +11,7 @@ are private: they live in reelkit but are excluded from git through
 computer's disk**. Copy `~/Desktop/reelkit/reels/` and `~/Desktop/reelkit/out/` across by hand.
 
 Standing rules for every film: real photos only (never AI imagery), approved facts only
-(5 sq mi; four villages Windwardside, The Bottom, St. Johns, Hell's Gate; Mt Scenery 887 m;
+(5 sq mi; four villages Windwardside, The Bottom, St. Johns, Zion's Hill; Mt Scenery 887 m;
 2,270 residents; listings.json), never "private viewing", nothing about volcanoes, no dashes
 in on-screen text, end card held at least 3 s with sabanrealty.com and +599 416 5497, no
 price or size on listing reels, H.264 yuv420p faststart 30 fps about -15 LUFS.
