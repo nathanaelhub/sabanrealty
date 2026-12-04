@@ -466,7 +466,10 @@
           const isActive = !isSold && !isUnderContract;
           const featuredOverlay = (property.featured && isActive)
             ? '<span class="property-ribbon-featured">★ Featured</span>' : '';
-          const newOverlay = (property.new && isActive)
+          const reducedOverlay = (property.reduced && isActive)
+            ? '<span class="property-ribbon ribbon-reduced">Price Reduced</span>' : '';
+          // 'New' and 'Price Reduced' share the top-right corner; Reduced wins
+          const newOverlay = (property.new && isActive && !property.reduced)
             ? '<span class="property-ribbon ribbon-new">New</span>' : '';
           const priceStyle = isSold ? 'color: var(--color-text-light);' : '';
 

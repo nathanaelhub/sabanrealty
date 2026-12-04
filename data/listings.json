@@ -156,7 +156,8 @@
           "uploadDate": "2026-11-03T03:57:30-08:00"
         }
       ],
-      "new": true,
+      "new": false,
+      "reduced": true,
       "title": "Villa Frangipani",
       "location": "Knippenga Estate, Golden Rock, St. Eustatius",
       "price": 1200000,
