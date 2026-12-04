@@ -250,7 +250,10 @@
               const isActive = !isSold && !isUnderContract;
               const featuredOverlay = (property.featured && isActive)
                 ? '<span class="property-ribbon-featured">★ Featured</span>' : '';
-              const newOverlay = (property.new && isActive)
+              const reducedOverlay = (property.reduced && isActive)
+                ? '<span class="property-ribbon ribbon-reduced">Price Reduced</span>' : '';
+              // 'New' and 'Price Reduced' share the top-right corner; Reduced wins
+              const newOverlay = (property.new && isActive && !property.reduced)
                 ? '<span class="property-ribbon ribbon-new">New</span>' : '';
               const priceStyle = isSold ? 'color: var(--color-text-light);' : '';
               // Normalize type for filtering: villa/cottage → house
@@ -332,6 +335,7 @@
                   <img src="${property.images[0].replace('.r2.dev/', '.r2.dev/thumbs/')}" onerror="this.onerror=null;this.src='${property.images[0]}'" alt="${property.title}" loading="lazy">
                   ${statusOverlay}
                   ${newOverlay}
+                  ${reducedOverlay}
                   ${featuredOverlay}
                   ${property.videos && property.videos.length > 0
                     ? `<span class="video-pill">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`

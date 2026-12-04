@@ -819,6 +819,18 @@ p {
   font-size: 0.92rem;
   letter-spacing: 1.5px;
 }
+/* PRICE REDUCED — diagonal corner ribbon, top-right (mirrors the NEW ribbon;
+   gold reads as 'opportunity', not the red 'sold' signal) */
+.ribbon-reduced {
+  left: auto;
+  right: -50px;
+  transform: rotate(45deg);
+  background: var(--color-gold);
+  color: var(--color-ocean-deep);
+  font-weight: 800;
+  font-size: 0.66rem;
+  letter-spacing: 0.5px;
+}
 /* FEATURED — vertical gold banner tab hanging from the top-right edge */
 .property-ribbon-featured {
   position: absolute;
