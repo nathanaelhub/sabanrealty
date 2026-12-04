@@ -282,7 +282,7 @@
         <p class="village-chart-copy">Saba is just five square miles, divided into four small villages &mdash; each
           with its own character. The Bottom is the island capital; Windwardside
           holds the galleries, shops and restaurants; St. John&rsquo;s is home to the
-          island&rsquo;s primary and secondary schools; and Zion&rsquo;s Hill (Hell&rsquo;s Gate) is
+          island&rsquo;s primary and secondary schools; and Zion&rsquo;s Hill is
           the first village you reach from the airport. Find the one that feels like home,
           then find the house.</p>
         <a href="/buy/" class="hero-cta-btn">Browse every village</a>
@@ -311,10 +311,10 @@
           <circle class="vc-lens" cx="200" cy="140" r="54" fill="url(#vcLens)" opacity="0"/>
           <path d="M 210 152 l 4 -10 l 4 10 z" fill="#d4a853"/>
           <text x="225" y="148" class="vc-mono">MT SCENERY &middot; 887M</text>
-          <g class="vc-village" data-village="zions-hill" tabindex="0" role="link" aria-label="Zion&rsquo;s Hill (Hell&rsquo;s Gate) &mdash; view listings">
+          <g class="vc-village" data-village="zions-hill" tabindex="0" role="link" aria-label="Zion&rsquo;s Hill &mdash; view listings">
             <circle class="vc-halo" cx="240" cy="110" r="10"/>
             <circle class="vc-dot" cx="240" cy="110" r="3.5"/>
-            <text x="247" y="113" text-anchor="start">Zion&rsquo;s Hill (Hell&rsquo;s Gate)</text>
+            <text x="247" y="113" text-anchor="start">Zion&rsquo;s Hill</text>
           </g>
           <g class="vc-village" data-village="the-bottom" tabindex="0" role="link" aria-label="The Bottom &mdash; view listings">
             <circle class="vc-halo" cx="155" cy="162" r="10"/>
@@ -626,7 +626,7 @@
     function initVillageChart(props) {
       const VILLAGES = {
         'windwardside': { name: 'Windwardside', desc: 'Galleries, shops & restaurants', re: /windwardside/i },
-        'zions-hill':   { name: 'Zion’s Hill (Hell’s Gate)', desc: 'First village from the airport', re: /zion|hell/i },
+        'zions-hill':   { name: 'Zion’s Hill', desc: 'First village from the airport', re: /zion/i },
         'the-bottom':   { name: 'The Bottom', desc: 'The island capital', re: /bottom/i },
         'st-johns':     { name: 'St. John’s', desc: 'Home of the island’s schools', re: /st\.?\s*john/i }
       };
