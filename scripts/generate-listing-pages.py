@@ -10,18 +10,22 @@ Each generated page is a copy of property-detail.html with:
   - real baked <head> SEO (title, description, canonical, OG/Twitter, JSON-LD)
     so crawlers and social scrapers get correct data without running JS
   - window.__LISTING__ injected so the existing renderer knows which listing
-    to load (content is still fetched live from data/listings.json at runtime,
-    so price/status changes never go stale — only ADD/REMOVE needs a re-run)
+    to load (the page body is still filled live from data/listings.json)
 
-Re-run this after adding or removing a listing:
+The baked <head> copies title, location, type, price / priceFormatted /
+nightlyRateFormatted, status / detailStatus, description, bedrooms,
+images[0..9] and videos from data/listings.json. Re-run this after ANY edit
+to one of those fields, and after adding or removing a listing:
     python3 scripts/generate-listing-pages.py
-Then update sitemap.xml (this script prints the <url> block for you).
+When a listing was added or removed, also update sitemap.xml (this script
+prints the <url> block for you). scripts/site-test/checks.py fails when a
+generated page no longer matches what this script would write.
 """
 import json, os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = open(os.path.join(ROOT, "property-detail.html")).read()
-DATA = json.load(open(os.path.join(ROOT, "data", "listings.json")))
+TEMPLATE = open(os.path.join(ROOT, "property-detail.html"), encoding="utf-8").read()
+DATA = json.load(open(os.path.join(ROOT, "data", "listings.json"), encoding="utf-8"))
 SITE = "https://sabanrealty.com"
 
 
@@ -34,10 +38,15 @@ def sub_attr(s, pattern, value):
     return re.sub(pattern, lambda m: m.group(1) + html.escape(value, quote=True) + m.group(2), s, count=1)
 
 
-def build_page(p, kind):
-    """kind = 'sale' | 'rental'"""
+def page_path(p, kind):
+    """Clean URL path ('properties/<id>/' or 'rentals/<id>/') for a listing."""
+    return f"{'rentals' if kind == 'rental' else 'properties'}/{p['id']}/"
+
+
+def render_page(p, kind):
+    """Return the generated page HTML for one listing. kind = 'sale' | 'rental'"""
     is_rental = kind == "rental"
-    clean = f"{'rentals' if is_rental else 'properties'}/{p['id']}/"
+    clean = page_path(p, kind)
     url = f"{SITE}/{clean}"
     title = f"{p['title']} | Saban Realty"
     price = p.get("nightlyRateFormatted") if is_rental else p.get("priceFormatted")
@@ -123,22 +132,30 @@ def build_page(p, kind):
     h = h.replace('<a href="#main-content" class="skip-to-content">',
                   f'<a href="/{clean}#main-content" class="skip-to-content">', 1)
 
+    return h
+
+
+def visible_pages():
+    """(listing, kind) for every listing that gets a generated page."""
+    return ([(p, "sale") for p in DATA["properties"] if not p.get("hidden")] +
+            [(p, "rental") for p in DATA["rentals"] if not p.get("hidden")])
+
+
+def build_page(p, kind):
+    """Write the generated page for one listing; return its clean path."""
+    clean = page_path(p, kind)
     out_dir = os.path.join(ROOT, *clean.rstrip("/").split("/"))
     os.makedirs(out_dir, exist_ok=True)
-    open(os.path.join(out_dir, "index.html"), "w").write(h)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_page(p, kind))
     return clean
 
 
 def main():
     pages = []
-    for p in DATA["properties"]:
-        if p.get("hidden"):
-            continue
-        pages.append((build_page(p, "sale"), 0.8 if p.get("status") != "sold" else 0.5))
-    for p in DATA["rentals"]:
-        if p.get("hidden"):
-            continue
-        pages.append((build_page(p, "rental"), 0.7))
+    for p, kind in visible_pages():
+        prio = 0.7 if kind == "rental" else (0.8 if p.get("status") != "sold" else 0.5)
+        pages.append((build_page(p, kind), prio))
 
     print(f"Generated {len(pages)} listing pages.\n")
     print("Sitemap <url> entries (replace the old property-detail.html?id= block):\n")
