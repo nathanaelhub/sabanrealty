@@ -32,7 +32,8 @@ This session covered SEO and site upkeep, plus marketing assets kept outside the
 
 ## In progress / unfinished
 - **Instagram** (focus is Instagram only; the user said Facebook is fine, so leave it):
-  - **Settled (12 Nov check):** the 14 Dec slot and The Pool questions were closed by ig-auto PRs #64–67. #64 (7 Nov) put the First Salute engraving film in The Pool's 13 Nov slot (The Pool is no longer queued), added an Art Deco "250 Years" reel on 18 Nov, and moved the Anslyn Estate reel from 18 Nov to the empty 14 Dec slot. #65–67 (9–10 Nov) added Statia Day reels on 9, 10, 11, 12 and 13 Nov. The Statia Day week (9–18 Nov) runs extra reels on purpose; from 19 Nov the order is back to 3 pictures then a reel (reels 25 Nov, 4 Dec, 14 Dec). Troy Villa stays held at 31 Dec ("private viewing" end card).
+  - **Settled (12 Nov check):** the 14 Dec slot and The Pool questions were closed by ig-auto PRs #64–67. #64 (7 Nov) put the First Salute engraving film in The Pool's 13 Nov slot (The Pool is no longer queued), added an Art Deco "250 Years" reel on 18 Nov, and moved the Anslyn Estate reel from 18 Nov to the empty 14 Dec slot. #65–67 (9–10 Nov) added Statia Day reels on 9, 10, 11, 12 and 13 Nov. The Statia Day week (9–18 Nov) runs extra reels on purpose; from 19 Nov the order is back to 3 pictures then a reel (reels 25 Nov, 4 Dec, 14 Dec). Troy Villa was held at 31 Dec ("private viewing" end card); on 11 Dec it moved to 20 Jan (ig-auto #108) because Five Days on Saba (23 Dec) made 23 Dec and 31 Dec back-to-back reels. A new Behind the Ridge photo (18 Jan) gives it three pictures in front.
+  - **Mount Scenery is 870 m** (2024 remeasure), not 887 m. The Jan 6 map and Jan 13 Mt Scenery frames were re-rendered (ig-auto #108). The site still says 887 m on `index.html`, `blog/saba-vs-st-eustatius/` and `wonen-op-saba/`.
   - `#CaribbeanNetherlands` may reach fewer people than `#DutchCaribbean`; the user can ask to switch back.
   - The publish cron is set for 14:00 UTC but GitHub usually starts it between 18:30 and 21:00 UTC, so a post still "queued" mid-afternoon UTC is normal.
 - **Local commits (resolved):** the handoff split is pushed; the new Mac's `main` matched `origin/main` on 12 Nov. The repo is public, so still ask before pushing anything new under `handoff/`.
@@ -43,8 +44,8 @@ This session covered SEO and site upkeep, plus marketing assets kept outside the
 ## Exact next steps
 1. ~~Ask the user about the 14 Dec slot and The Pool contact card~~ — done via ig-auto PRs #64–67 (see above). For any further schedule change, keep 3 pictures then a reel and check the order with a script before merging.
 2. When the user sends the "Ask for reviews" link, swap it into `contact/index.html`.
-3. Mid-November: compare a fresh Search Console export with the October data in `docs/keyword-map.md` (exports are in `R_E_V/SEO/Search Console/`).
-4. December blog post: suggested "Living on Saba" guide. Use the `add-blog-post` skill; keep the date the same in all four places.
+3. Around 19 Dec, recheck the "bonaire vs st eustatius" query in Search Console (2 Dec: 216 impressions, position 5.5, 0 clicks). Mid-November (done): compare a fresh Search Console export with the October data in `docs/keyword-map.md` (exports are in `R_E_V/SEO/Search Console/`).
+4. ~~December blog post~~: done (Bonaire vs St. Eustatius vs Saba, #28). January blog post: suggested "Living on Saba" guide. Use the `add-blog-post` skill; keep the date the same in all four places.
 5. Before any queued image ships: read the text in the image itself, not just the caption. On macOS, Vision OCR via a small Swift script works.
 
 ## Commands
