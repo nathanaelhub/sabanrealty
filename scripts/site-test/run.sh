@@ -2,13 +2,13 @@
 # Saban Realty site test runner.
 #   bash scripts/site-test/run.sh          # local: static checks + browser tests
 #   bash scripts/site-test/run.sh static   # local: static checks only (fast)
-#   bash scripts/site-test/run.sh prod     # production: deploy + live spot checks
+#   bash scripts/site-test/run.sh prod [commit]  # production: Pages build of origin/main (or commit) + live spot checks
 set -u
 cd "$(dirname "$0")/../.."   # repo root
 MODE="${1:-all}"
 
 if [ "$MODE" = "prod" ]; then
-  exec bash scripts/site-test/prod-check.sh
+  exec bash scripts/site-test/prod-check.sh "${@:2}"
 fi
 
 echo "== Static checks =="

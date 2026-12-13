@@ -4,12 +4,13 @@ Static checks for the Saban Realty site. No browser needed.
 Run from repo root:  python3 scripts/site-test/checks.py
 Exit code 0 = all pass. Prints PASS/FAIL per check.
 
-Checks: listings.json parse, sitemap XML + filesystem consistency,
-JSON-LD validity on every page, noindex isolation (engine yes / generated
+Checks: listings.json parse, generated listing pages match listings.json
+(regenerated in memory), sitemap XML + filesystem consistency, JSON-LD validity on every page, noindex isolation (engine yes / generated
 pages no / redirect stubs yes), CSS brace balance + min sync heuristic,
 internal broken-link sweep (spins its own local server, honors <base href>).
 """
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -51,6 +52,37 @@ try:
 except Exception as e:
     check("listings.json parses", False, str(e))
     data = {"properties": [], "rentals": []}
+
+# ---------- 1b. generated listing pages are current ----------
+# The generator bakes listings.json fields (title, price, status, description,
+# images, videos, ...) into each page's <head>. Rebuild every page in memory
+# with the generator's own code and compare with the file on disk.
+try:
+    spec = importlib.util.spec_from_file_location("generate_listing_pages",
+                                                  os.path.join("scripts", "generate-listing-pages.py"))
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    stale = []
+    pairs = gen.visible_pages()
+    for p, kind in pairs:
+        f = gen.page_path(p, kind) + "index.html"
+        if not os.path.isfile(f):
+            stale.append(f"{p['id']}: {f} missing")
+            continue
+        want = gen.render_page(p, kind)
+        have = open(f, encoding="utf-8").read()
+        if have != want:
+            w, h = want.splitlines(), have.splitlines()
+            i = next((i for i, (a, b) in enumerate(zip(w, h)) if a != b), min(len(w), len(h)))
+            wl, hl = (w[i] if i < len(w) else ""), (h[i] if i < len(h) else "")
+            c = next((c for c, (a, b) in enumerate(zip(wl, hl)) if a != b), min(len(wl), len(hl)))
+            lo = max(0, c - 40)
+            stale.append(f"{p['id']} ({f} line {i + 1}: page has '...{hl[lo:c + 40]}...', "
+                         f"listings.json gives '...{wl[lo:c + 40]}...')")
+    check(f"generated listing pages match listings.json ({len(pairs)} pages)", not stale,
+          "re-run python3 scripts/generate-listing-pages.py; stale: " + "; ".join(stale[:3]))
+except Exception as e:
+    check("generated listing pages match listings.json", False, f"could not regenerate: {e}")
 
 # ---------- 2. sitemap ----------
 try:

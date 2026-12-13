@@ -54,7 +54,7 @@ then enforcing the client's standing content rules across everything already sch
   rendered image and may drift visually from what is scheduled. Worth confirming with the
   user before doing it.
 - **A question for the user, not a breach:** the 19 Nov "Villa Frangipani Still For Sale"
-  image shows **$1,399,000**. The no-price instruction was given for the *reel*, and the
+  image shows **$1,399,000** (since superseded: the price is now $1,200,000). The no-price instruction was given for the *reel*, and the
   house convention is that Instagram keeps the price, so it was left alone.
 - **No present-day Statia b-roll.** Two reel concepts in REELS.md (#3 "250 Years Ago, This
   Island Fired Back" and #7 "Statia in 60 Seconds") are blocked on roughly 10 minutes of
@@ -73,7 +73,7 @@ then enforcing the client's standing content rules across everything already sch
 1. **Decide on the four magazine images** (the 27 Oct one is immediate). If yes: identify
    each source photo and its title/dek, re-render with the patched `make_thumbnail.py`, and
    upload over the same R2 key with `node scripts/r2-manage.js upload <dir> posts`.
-2. Answer the $1,399,000 question for the 19 Nov post.
+2. ~~Answer the $1,399,000 question for the 19 Nov post.~~ Closed: that post went out; Villa Frangipani is now $1,200,000 (site #26/#28, "Price Reduced" photo queued 13 Dec, ig-auto #100).
 3. Chase Jeff about Statia b-roll before 10 Nov.
 4. Before anything else ships: **inspect every image at full resolution, not on a contact
    sheet**, and read any lettering inside source artwork — including in other languages.
