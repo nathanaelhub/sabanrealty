@@ -15,7 +15,7 @@
     { "img": "house-on-the-path/1outside IMG_0010_E.jpg", "price": "$525,000", "name": "House on the Path", "loc": "Windwardside, Saba", "spec": "2 beds · 2 baths" },
     { "img": "the-mill/photo_3.jpg", "price": "$775,000", "name": "The Mill at Zion's Hill", "loc": "Zion's Hill, Saba", "spec": "1 bed · 1 bath" },
     { "img": "iguana-rock/100003955-4IguanaRockNikon1.jpeg", "price": "$890,000", "name": "Iguana Rock House", "loc": "Windwardside, Saba", "spec": "2 beds · 2 baths" },
-    { "img": "view-villa/100003862-aviewvilla.jpeg", "price": "$980,000", "name": "View Villa", "loc": "Windwardside, Saba", "spec": "3 beds · 3 baths" }
+    { "img": "view-villa/100003862-aviewvilla.jpeg", "price": "$760,000", "name": "Staburags", "loc": "Windwardside, Saba", "spec": "3 beds · 3 baths" }
   ],
   "gallery": [
     { "img": "the-mill/photo_3.jpg",  "pos": "50% 50%" },
