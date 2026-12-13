@@ -509,6 +509,7 @@
               <img src="${property.images[0].replace('.r2.dev/', '.r2.dev/thumbs/')}" onerror="this.onerror=null;this.src='${property.images[0]}'" alt="${property.title}" loading="lazy">
               ${statusOverlay}
               ${newOverlay}
+              ${reducedOverlay}
               ${featuredOverlay}
               ${property.videos && property.videos.length > 0
                 ? `<span class="video-pill">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
