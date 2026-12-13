@@ -55,24 +55,24 @@ has confirmed it. This is also saved in auto-memory as `bathroom-counts-unverifi
    ("2BD | 2BT"). The only fix is to delete and repost. Nathanael hasn't decided.
 3. **Questions for the broker:**
    - ~~Iguana Rock~~ **resolved 7 Dec:** Nathanael confirmed 3 baths. It was 3 / 3 before the
-     1 Feb import (`3bdf309`) set it to 2 / 2. `data/listings.json` is fixed on branch
-     `fix/iguana-rock-baths`. Posted captions and images are listed in items 1 and 2.
+     1 Feb import (`3bdf309`) set it to 2 / 2. `data/listings.json` is fixed in PR #41 (branch
+     `fix/iguana-rock-baths`). Posted captions and images are listed in items 1 and 2.
    - **Unconfirmed counts:** Troy Hill's half bath; View Villa's "three half baths"; the
      Statia Poolhouse (hidden, 5/5, but described as 9 bungalows); and the three rentals'
      bath counts, which nothing confirms.
 4. **Style-frame posts: done.** Approved 12 Nov and merged in ig-auto PR #69 (issue #68) on
-   2 Dec. Six photo posts run Mon 21 Dec, Mon 4, Wed 6, Fri 8, Wed 13 and Fri 15 Jan, with
-   images on R2 at `posts/saba-frame-<name>.jpg`. The files and source are in
-   `~/Desktop/Desktop/R_E_V/reelkit/reels/_saban/styleframes-ig/`. Frame 2 is judged to be
-   Mt Scenery from the photo (no GPS data). **Mon 11 Jan is a reel placeholder with no video
-   yet:** fill it with `/ig-fill-reel` once a reel is picked (suggested: Saba Stories, Captains
-   & Lace). The cron skips it until then.
+   2 Dec. Six photo posts run Mon 21 Dec and Mon 4, Wed 6, Fri 8, Wed 13 and Fri 15 Jan. Later
+   sessions re-rendered five of them (R2 `posts/saba-frame-*-v2.jpg`, map `-v3`): Mt Scenery is
+   870 m (the 2024 remeasure, sabanrealty #39), the village is Zion's Hill (#31), and the
+   "Homes on Saba" frame shows Troy Hill Residence in place of View Villa. The 11 Jan reel slot
+   is filled with the House on the Path story reel. Source files are in
+   `~/Desktop/Desktop/R_E_V/reelkit/reels/_saban/styleframes-ig/`.
 5. **Not this session's work:** `.gitignore` (motion-video ignores) and `videos/motion-2026-11/`
    (520 MB on disk) are uncommitted from the motion-videos session. They were left alone.
 6. ~~Local `main` ahead/behind~~: level with origin as of 7 Dec.
 
 ## Next steps
-1. ~~Style frames~~ done (item 4). Pick and finish a reel for the 11 Jan slot.
+1. ~~Style frames~~ done (item 4).
 2. Ask the broker the questions in item 3, then update `data/listings.json` and any
    captions and images that use those counts.
 3. Have Nathanael edit the six captions (item 1). Then copy the live captions into
