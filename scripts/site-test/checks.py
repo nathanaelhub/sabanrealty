@@ -122,11 +122,15 @@ check(f"JSON-LD parses ({n_ld} blocks)", not bad_ld, "; ".join(bad_ld[:3]))
 # ---------- 4. noindex isolation ----------
 check("engine property-detail.html has noindex",
       'content="noindex"' in open("property-detail.html").read())
-leaked = [f for f in glob.glob("properties/*/index.html") + glob.glob("rentals/*/index.html")
-          if 'content="noindex"' in open(f).read()]
+def _is_redirect_stub(f):
+    return 'http-equiv="refresh"' in open(f, encoding="utf-8").read()
+listing_pages = glob.glob("properties/*/index.html") + glob.glob("rentals/*/index.html")
+leaked = [f for f in listing_pages
+          if not _is_redirect_stub(f) and 'content="noindex"' in open(f).read()]
 check("generated listing pages have NO noindex", not leaked, str(leaked))
 stubs = [f for f in glob.glob("*.html") if f not in ("index.html", "404.html", "property-detail.html")]
 stubs += glob.glob("blog/*.html")
+stubs += [f for f in listing_pages if _is_redirect_stub(f)]  # renamed-listing redirect stubs (e.g. properties/view-villa/)
 stubs = [s for s in stubs if s != "blog/index.html"]
 unstubbed = [s for s in stubs if 'content="noindex"' not in open(s).read()]
 check("redirect stubs are noindex", not unstubbed, str(unstubbed))
