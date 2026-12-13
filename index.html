@@ -53,7 +53,7 @@
     "name": "Saban Realty",
     "url": "https://sabanrealty.com",
     "logo": "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/assets/logo-horizontal.png",
-    "image": "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/view-villa/100003862-DroneViewVilla.jpg",
+    "image": "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/troy-hill-residence/photo_1.jpg",
     "description": "Licensed real estate professional specializing in Saba Island property sales, luxury villas, vacation rentals, and Caribbean island investment.",
     "telephone": "+599-416-5497",
     "email": "jeffsabarealty@gmail.com",
@@ -443,7 +443,7 @@
     fetch('/data/listings.json')
       .then(r => r.json())
       .then(data => {
-        const featuredIds = ['scenery-trail-land', 'villa-frangipani-statia', 'view-villa'];
+        const featuredIds = ['scenery-trail-land', 'villa-frangipani-statia', 'troy-hill-residence'];
         const all = data.properties || [];
         const listings = featuredIds.map(id => all.find(p => p.id === id)).filter(Boolean);
         const grid = document.getElementById('homePropertyGrid');
