@@ -1,6 +1,6 @@
 # Handoff, part 5: bath counts, stale blog prices, style-frame posts (4–6 Nov 2026)
 
-Updated: 2026-11-06
+Updated: 2026-12-07 (style frames scheduled, Iguana Rock bath count fixed)
 
 Nathanael's dad found wrong bathroom counts on the live site. This session fixed them, traced
 why they happened, fixed the same error in other places it had spread to, and updated two
@@ -45,47 +45,34 @@ has confirmed it. This is also saved in auto-memory as `bathroom-counts-unverifi
      - [$980,000 View](https://www.instagram.com/p/Db3SgI6G782/)
      - [tour reel](https://www.instagram.com/reel/Db8b-WBDBpv/)
 
-   All of these except the carousel also say "private viewing", which is banned; change it to
+   - Iguana Rock, "2 bed / 2 bath" → "2 bed / 3 bath" (added 7 Dec): the 22 Jun featured post,
+     the 17 Jul voiceover reel, the 22 Jul carousel and the 28 Sep "Still Turning Heads" post.
+
+   All of the Anslyn and View Villa posts except the carousel also say "private viewing", which is banned; change it to
    "to book a viewing". The `schedule.json` records for these posts still hold the old text.
 2. **Wrong counts printed on posted images:** Anslyn featured ("4BD | 4 BT") and the $980,000 View
-   post ("3BD | 3BT"). The only fix is to delete and repost. Nathanael hasn't decided.
+   post ("3BD | 3BT"), plus Iguana Rock featured ("2 Bed · 2 Bath") and "Still Turning Heads"
+   ("2BD | 2BT"). The only fix is to delete and repost. Nathanael hasn't decided.
 3. **Questions for the broker:**
-   - **Iguana Rock:** the site says 2 baths, but the description says "three bathrooms" plus a
-     one-bed guest apartment. Its Dec 2 reel and captions say 2 / 2.
+   - ~~Iguana Rock~~ **resolved 7 Dec:** Nathanael confirmed 3 baths. It was 3 / 3 before the
+     1 Feb import (`3bdf309`) set it to 2 / 2. `data/listings.json` is fixed in PR #41 (branch
+     `fix/iguana-rock-baths`). Posted captions and images are listed in items 1 and 2.
    - **Unconfirmed counts:** Troy Hill's half bath; View Villa's "three half baths"; the
      Statia Poolhouse (hidden, 5/5, but described as 9 bungalows); and the three rentals'
      bath counts, which nothing confirms.
-4. **Style-frame posts: built, waiting on Nathanael's approval, not uploaded or scheduled.**
-   - **Files:** `~/Desktop/reelkit/reels/_saban/styleframes-ig/saba-frame-1.jpg` … `6.jpg`,
-     with `grid.jpg` as a preview.
-   - **Source:** `styleframes_ig.py` and `shoot_ig.mjs` in that same folder. `reels/_saban` is
-     git-ignored in reelkit, so these files are only on the old Mac. Copy them across.
-   - **Proposed slots:**
-     - Mon 21 Dec: 5 square miles
-     - Mon 4 Jan: Find your place
-     - Wed 6 Jan: Map
-     - Fri 8 Jan: Homes on Saba
-     - Wed 13 Jan: Mt Scenery
-     - Fri 15 Jan: 4 villages
-   - **Reel slot:** these dates need a reel reserved on Mon 11 Jan, to keep one reel after
-     every three pictures.
-   - **Open questions:**
-     - Is frame 2's photo really Mt Scenery?
-     - Is the Jan 11 reel slot OK?
-     - The "Windwardside" and "St. Johns" photos are unconfirmed, so no frame labels any photo
-       with a village. The "The Bottom" photo matches the site's labeled photo.
-   - **The queue has been changing:** another session moved posts on 4 Nov, and the Troy Villa
-     reel is on hold. Re-read the queue before scheduling.
-   - The request came from session `sabanrealty-c1`.
+4. **Style-frame posts: done.** Approved 12 Nov and merged in ig-auto PR #69 (issue #68) on
+   2 Dec. Six photo posts run Mon 21 Dec and Mon 4, Wed 6, Fri 8, Wed 13 and Fri 15 Jan. Later
+   sessions re-rendered five of them (R2 `posts/saba-frame-*-v2.jpg`, map `-v3`): Mt Scenery is
+   870 m (the 2024 remeasure, sabanrealty #39), the village is Zion's Hill (#31), and the
+   "Homes on Saba" frame shows Troy Hill Residence in place of View Villa. The 11 Jan reel slot
+   is filled with the House on the Path story reel. Source files are in
+   `~/Desktop/Desktop/R_E_V/reelkit/reels/_saban/styleframes-ig/`.
 5. **Not this session's work:** `.gitignore` (motion-video ignores) and `videos/motion-2026-11/`
    (520 MB on disk) are uncommitted from the motion-videos session. They were left alone.
-6. **Local `main`** is 12 commits ahead of origin (handoff notes and the motion-video sources) and 3 behind. Pull with
-   rebase before pushing.
+6. ~~Local `main` ahead/behind~~: level with origin as of 7 Dec.
 
 ## Next steps
-1. Get Nathanael's yes on the six style frames and the frame 2 photo. Then follow `/ig-batch`:
-   upload with `node scripts/r2-manage.js upload <dir> posts` from sabanrealty, add entries
-   with `python3 add_post.py`, rebuild the portal, and open a PR.
+1. ~~Style frames~~ done (item 4).
 2. Ask the broker the questions in item 3, then update `data/listings.json` and any
    captions and images that use those counts.
 3. Have Nathanael edit the six captions (item 1). Then copy the live captions into

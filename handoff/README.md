@@ -1,6 +1,6 @@
 # Handoff notes
 
-Updated: 2026-11-06 (added part 5)
+Updated: 2026-12-07 (part 5: style frames done, Iguana Rock baths)
 
 Written for the move to a new computer on 26 Oct 2026. Updated: 2026-11-06 (part 1 now covers 4–6 Nov). Each session wrote its own part, and everything here is a snapshot from that date, so check the live site and the repos before acting on it.
 
