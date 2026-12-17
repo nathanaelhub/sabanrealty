@@ -512,7 +512,7 @@
               ${reducedOverlay}
               ${featuredOverlay}
               ${property.videos && property.videos.length > 0
-                ? `<span class="video-pill">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
+                ? `<span class="video-pill" title="Watch the video tour" onclick="event.preventDefault();event.stopPropagation();location.href='properties/${property.id}/#video-tour';">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
                 : ''}
             </div>
             <div class="property-content">

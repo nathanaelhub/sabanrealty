@@ -239,7 +239,7 @@
                   <img src="${rental.images[0].replace('.r2.dev/', '.r2.dev/thumbs/')}" onerror="this.onerror=null;this.src='${rental.images[0]}'" alt="${rental.title}" loading="lazy">
                   <span class="property-badge badge-rent">Vacation Rental</span>
                   ${rental.videos && rental.videos.length > 0
-                    ? `<span class="video-pill">${rental.videos.length === 1 ? 'Video tour' : rental.videos.length + ' video tours'}</span>`
+                    ? `<span class="video-pill" title="Watch the video tour" onclick="event.preventDefault();event.stopPropagation();location.href='rentals/${rental.id}/#video-tour';">${rental.videos.length === 1 ? 'Video tour' : rental.videos.length + ' video tours'}</span>`
                     : ''}
                 </div>
                 <div class="property-content">
