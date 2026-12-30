@@ -138,6 +138,20 @@ if (availListing) {
   t("home: showcase present", await p.ev("!!document.querySelector('.showcase-card')"));
   p.kill();
 }
+{ // sell form must really send, and must not claim success when it fails. fetch is faked: no email goes out.
+  const p = await openPage(BASE + "sell/");
+  await p.waitFor(`document.readyState==='complete' && !!document.querySelector('form[data-validate]')`);
+  const submit = reply => `(()=>{window.__sent=[];window.fetch=async(u,o)=>{window.__sent.push({u,d:Object.fromEntries(o.body)});return{json:async()=>({success:'${reply}'})}};
+    const f=document.querySelector('form[data-validate]');document.querySelectorAll('.form-success,.form-error').forEach(e=>e.remove());
+    const v={firstName:'Test',lastName:'Seller',email:'test@example.com',phone:'+599 416 0000',propertyAddress:'Windwardside, Saba',propertyType:'villa'};
+    for(const k in v)f.elements[k].value=v[k];f.requestSubmit();})()`;
+  await p.ev(submit("true"));
+  t("sell: form sends to FormSubmit and confirms", await p.waitFor(`window.__sent.length===1 && window.__sent[0].u.startsWith('https://formsubmit.co/ajax/') && window.__sent[0].d.propertyAddress==='Windwardside, Saba' && !!document.querySelector('.form-success')`, 10));
+  await p.ev(submit("false"));
+  t("sell: failed send shows an error, not success", await p.waitFor(`!!document.querySelector('.form-error') && !document.querySelector('.form-success')`, 10));
+  p.kill();
+}
+
 {
   const p = await openPage(BASE + "blog/");
   await p.waitFor("document.querySelectorAll('.blog-card').length>0", 15);
