@@ -1463,6 +1463,11 @@ p {
   font-size: 0.875rem;
 }
 
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 @media (max-width: 992px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
