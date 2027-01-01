@@ -152,6 +152,16 @@ if (availListing) {
   p.kill();
 }
 
+{ // Statia page must list the visible, unsold St. Eustatius properties and nothing from Saba
+  const p = await openPage(BASE + "st-eustatius/");
+  await p.waitFor("document.querySelectorAll('#statiaGrid .property-card').length>0");
+  const want = (await (await fetch(BASE + "data/listings.json")).json()).properties
+    .filter(l => /eustatius/i.test(l.location || "") && !l.hidden && l.status !== "sold").map(l => `properties/${l.id}/`).sort();
+  const got = await p.ev("JSON.stringify([...document.querySelectorAll('#statiaGrid .property-card')].map(c=>c.getAttribute('href')).sort())");
+  t("statia: page lists exactly the visible Statia listings", want.length > 0 && got === JSON.stringify(want), `${got}`);
+  p.kill();
+}
+
 {
   const p = await openPage(BASE + "blog/");
   await p.waitFor("document.querySelectorAll('.blog-card').length>0", 15);
