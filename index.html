@@ -53,7 +53,7 @@
     "name": "Saban Realty",
     "url": "https://sabanrealty.com",
     "logo": "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/assets/logo-horizontal.png",
-    "image": "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/view-villa/100003862-DroneViewVilla.jpg",
+    "image": "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/troy-hill-residence/photo_1.jpg",
     "description": "Licensed real estate professional specializing in Saba Island property sales, luxury villas, vacation rentals, and Caribbean island investment.",
     "telephone": "+599-416-5497",
     "email": "jeffsabarealty@gmail.com",
@@ -443,7 +443,7 @@
     fetch('/data/listings.json')
       .then(r => r.json())
       .then(data => {
-        const featuredIds = ['scenery-trail-land', 'villa-frangipani-statia', 'view-villa'];
+        const featuredIds = ['scenery-trail-land', 'villa-frangipani-statia', 'troy-hill-residence'];
         const all = data.properties || [];
         const listings = featuredIds.map(id => all.find(p => p.id === id)).filter(Boolean);
         const grid = document.getElementById('homePropertyGrid');
@@ -512,7 +512,7 @@
               ${reducedOverlay}
               ${featuredOverlay}
               ${property.videos && property.videos.length > 0
-                ? `<span class="video-pill">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
+                ? `<span class="video-pill" title="Watch the video tour" onclick="event.preventDefault();event.stopPropagation();location.href='properties/${property.id}/#video-tour';">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
                 : ''}
             </div>
             <div class="property-content">
@@ -864,7 +864,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 Saban Realty. All rights reserved.</p>
+        <p>&copy; 2025 Saban Realty. All rights reserved. &middot; <a href="/privacy/">Privacy Policy</a></p>
       </div>
     </div>
   </footer>

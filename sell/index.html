@@ -252,7 +252,10 @@
       </div>
       
       <div style="max-width: 800px; margin: 0 auto;">
-        <form class="contact-form fade-in" data-validate>
+        <form class="contact-form fade-in" method="POST" data-validate>
+          <input type="hidden" name="_subject" value="New Listing Request from Saban Realty Website">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           
           <!-- Personal Information -->
           <h3 style="margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-sand-dark);">Your Information</h3>
@@ -481,7 +484,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 Saban Realty. All rights reserved.</p>
+        <p>&copy; 2025 Saban Realty. All rights reserved. &middot; <a href="/privacy/">Privacy Policy</a></p>
       </div>
     </div>
   </footer>

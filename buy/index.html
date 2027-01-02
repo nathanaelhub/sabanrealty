@@ -227,11 +227,14 @@
             grid.innerHTML = '';
 
             let cardIndex = 0;
-          // Order: available first, then under contract, then sold; within each status group,
-          // by type: houses (villa/cottage) → commercial → land (stable within each type).
+          // Order: available first, then under contract, then sold; within the available
+          // group, "New"-tagged listings float to the top; then by type: houses
+          // (villa/cottage) → commercial → land (stable within each type).
           const statusRank = p => p.status === 'sold' ? 2 : (p.detailStatus === 'under-contract' ? 1 : 0);
+          // New-tagged active listings lead their status group (matches when the "New" ribbon shows).
+          const newRank = p => (p.new && p.status !== 'sold' && p.detailStatus !== 'under-contract') ? 0 : 1;
           const typeRank = p => (p.type === 'villa' || p.type === 'cottage') ? 0 : (p.type === 'commercial' ? 1 : (p.type === 'land' ? 2 : 3));
-          const orderedProperties = data.properties.slice().sort((a, b) => statusRank(a) - statusRank(b) || typeRank(a) - typeRank(b));
+          const orderedProperties = data.properties.slice().sort((a, b) => statusRank(a) - statusRank(b) || newRank(a) - newRank(b) || typeRank(a) - typeRank(b));
           orderedProperties.forEach(property => {
               // Skip hidden properties
               if (property.hidden) return;
@@ -338,7 +341,7 @@
                   ${reducedOverlay}
                   ${featuredOverlay}
                   ${property.videos && property.videos.length > 0
-                    ? `<span class="video-pill">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
+                    ? `<span class="video-pill" title="Watch the video tour" onclick="event.preventDefault();event.stopPropagation();location.href='properties/${property.id}/#video-tour';">${property.videos.length === 1 ? 'Video tour' : property.videos.length + ' video tours'}</span>`
                     : ''}
                 </div>
                 <div class="property-content">
@@ -560,7 +563,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 Saban Realty. All rights reserved.</p>
+        <p>&copy; 2025 Saban Realty. All rights reserved. &middot; <a href="/privacy/">Privacy Policy</a></p>
       </div>
     </div>
   </footer>

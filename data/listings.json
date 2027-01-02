@@ -370,8 +370,8 @@
       "videos": [
         {
           "label": "Property Tour",
-          "id": "N_HBAInQXz4",
-          "uploadDate": "2024-06-16T18:26:54-07:00"
+          "id": "PowD42-2JG4",
+          "uploadDate": "2026-12-15T22:00:23-08:00"
         }
       ],
       "title": "Staburags",
@@ -641,7 +641,7 @@
       "title": "First Light Property",
       "location": "Zions Hill, Saba",
       "price": 0,
-      "priceFormatted": "Under Contract",
+      "priceFormatted": "Open to Offers",
       "status": "for-sale",
       "type": "land",
       "bedrooms": 0,
@@ -655,8 +655,7 @@
         "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/first-light-property/100003920-5IMG_E7878-50.jpeg",
         "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/first-light-property/100003920-6IMG_7871-50.jpg",
         "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/first-light-property/100003920-7IMG_7893-50.jpg"
-      ],
-      "detailStatus": "under-contract"
+      ]
     },
     {
       "id": "sunrise-ridge",
@@ -916,12 +915,12 @@
     },
     {
       "id": "scenery-trail-land",
-      "new": true,
       "title": "Scenery Trail Land",
       "location": "Windwardside, Saba",
-      "price": 275000,
-      "priceFormatted": "$275,000",
+      "price": 0,
+      "priceFormatted": "Under Contract",
       "status": "for-sale",
+      "detailStatus": "under-contract",
       "type": "land",
       "bedrooms": 0,
       "bathrooms": 0,
@@ -941,6 +940,27 @@
         "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/scenery-trail-land/scenery-trail-12.jpg",
         "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/scenery-trail-land/scenery-trail-13.jpg",
         "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/scenery-trail-land/scenery-trail-14.jpg"
+      ]
+    },
+    {
+      "id": "parish-hill-road-land",
+      "title": "Parish Hill Road Land",
+      "location": "The Bottom, Saba",
+      "price": 90000,
+      "priceFormatted": "$90,000",
+      "status": "for-sale",
+      "type": "land",
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "new": true,
+      "description": "<h2>Parish Hill Road Land</h2>\n<p><strong>Location:</strong> The Bottom, Saba, Caribbean Netherlands</p>\n<p><strong>Property Size:</strong> 858 m²</p>\n<h3>Property Overview:</h3>\n<p>This 858 m² building lot sits just off Parish Hill Road on the route to Well's Bay, in the heart of The Bottom — Saba's capital. The parcel is notably flat and easy to build on, connects directly to the main street, and places you within walking distance of everything the capital has to offer.</p>\n<p>Set in an established residential neighborhood, it's an ideal place to build your home on Saba, surrounded by the island's classic cottages and lush green hillsides.</p>\n<h3>Key Features:</h3>\n<ul>\n<li><strong>Flat & Easy to Build On</strong> — A level, ready-to-develop lot that keeps site preparation simple.</li>\n<li><strong>Central Location in The Bottom</strong> — Just off Parish Hill Road toward Well's Bay, connected to the main street and steps from the capital's shops, services, and amenities.</li>\n<li><strong>Residential Neighborhood</strong> — A peaceful, established community, the perfect setting to build your dream home in Saba's capital.</li>\n</ul>\n<h3>Unique Opportunity:</h3>\n<p>Centrally located building lots in The Bottom are rare. At 858 m² and ready to build, this is an excellent opportunity to establish your home in the heart of Saba's capital. Contact us today to learn more.</p>",
+      "images": [
+        "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/parish-hill-road-land/IMG_3318.jpg",
+        "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/parish-hill-road-land/IMG_3317.jpg",
+        "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/parish-hill-road-land/IMG_3321.jpg",
+        "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/parish-hill-road-land/IMG_3319.jpg",
+        "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/parish-hill-road-land/IMG_3320.jpg",
+        "https://pub-78b56158b83942189fa28a4d5939bb79.r2.dev/listings/parish-hill-road-land/IMG_3322.jpg"
       ]
     }
   ],

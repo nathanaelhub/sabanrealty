@@ -1463,6 +1463,11 @@ p {
   font-size: 0.875rem;
 }
 
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 @media (max-width: 992px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -3010,6 +3015,13 @@ p {
   -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   z-index: 2;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.property-image .video-pill:hover {
+  background: rgba(10, 37, 64, 0.92);
+  border-color: rgba(224, 122, 95, 0.9);
 }
 
 .property-image .video-pill::before {

@@ -12,23 +12,23 @@
     gtag('js', new Date());
     gtag('config', 'G-BC1FWG505F');
   </script>
-  <meta name="description" content="Discover St. Eustatius (Statia) — a quiet, unspoiled gem of the Caribbean Netherlands. The Quill, historic Oranjestad, world-class diving, and property opportunities with Saban Realty.">
-  <meta name="keywords" content="St. Eustatius, Statia, Caribbean Netherlands, The Quill, Oranjestad, Statia real estate, Statia property">
+  <meta name="description" content="St. Eustatius real estate for sale: see homes and land on Statia, Caribbean Netherlands, with current prices and local help from Saban Realty.">
+  <meta name="keywords" content="St. Eustatius real estate, Statia real estate, Sint Eustatius property for sale, land for sale St. Eustatius, homes for sale Statia, Oranjestad, Caribbean Netherlands">
 
   <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="St. Eustatius (Statia) | Saban Realty">
-  <meta property="og:description" content="Discover St. Eustatius — a quiet, unspoiled gem of the Caribbean Netherlands, and a neighbouring market Saban Realty serves alongside Saba.">
+  <meta property="og:title" content="St. Eustatius Real Estate: Homes &amp; Land on Statia | Saban Realty">
+  <meta property="og:description" content="St. Eustatius real estate for sale: see homes and land on Statia, Caribbean Netherlands, with current prices and local help from Saban Realty.">
   <meta property="og:image" content="https://sabanrealty.com/images/website-photos/statia-quill-view.jpg">
   <meta property="og:url" content="https://sabanrealty.com/st-eustatius/">
   <meta property="og:type" content="website">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="St. Eustatius (Statia) | Saban Realty">
-  <meta name="twitter:description" content="Discover St. Eustatius — a quiet, unspoiled gem of the Caribbean Netherlands, and a neighbouring market Saban Realty serves alongside Saba.">
+  <meta name="twitter:title" content="St. Eustatius Real Estate: Homes &amp; Land on Statia | Saban Realty">
+  <meta name="twitter:description" content="St. Eustatius real estate for sale: see homes and land on Statia, Caribbean Netherlands, with current prices and local help from Saban Realty.">
   <meta name="twitter:image" content="https://sabanrealty.com/images/website-photos/statia-quill-view.jpg">
 
-  <title>St. Eustatius (Statia) | Saban Realty</title>
+  <title>St. Eustatius Real Estate: Homes &amp; Land on Statia | Saban Realty</title>
   <link rel="canonical" href="https://sabanrealty.com/st-eustatius/">
 
   <!-- Structured Data: Place -->
@@ -103,24 +103,96 @@
   <!-- Page Header -->
   <header class="page-header">
     <div class="container">
-      <p class="section-label">The Neighbouring Island</p>
-      <h1>St. Eustatius</h1>
-      <p>A quiet, unspoiled gem just south of Saba — known to locals as Statia, the historic "Golden Rock" of the Caribbean Netherlands.</p>
+      <p class="section-label">Saba's Neighbouring Island</p>
+      <h1>St. Eustatius Real Estate for Sale</h1>
+      <p>Homes and land on Statia, the quiet, historic "Golden Rock" of the Caribbean Netherlands, just south of Saba.</p>
     </div>
   </header>
 
-  <!-- About the Island -->
+  <!-- Statia Listings: loaded from listings.json so prices and status stay current.
+       Card markup mirrors buy/index.html; a new ribbon or badge there belongs here too. -->
+  <section class="section" id="listings" style="background: var(--color-sand);">
+    <div class="container">
+      <div class="text-center mb-lg">
+        <p class="section-label">Current Listings</p>
+        <h2>Homes &amp; Land for Sale on Statia</h2>
+      </div>
+
+      <div class="grid grid-3 property-grid" id="statiaGrid">
+        <p style="grid-column: 1/-1; text-align: center;">See our <a href="/buy/">current properties on Saba and St. Eustatius</a>.</p>
+      </div>
+
+      <p style="text-align: center; color: var(--color-text-light); font-size: 0.85rem; margin-top: 2rem; letter-spacing: 0.025em;">Listed by Saban Realty | RE/MAX</p>
+      <p class="text-center"><a href="/buy/" class="btn btn-primary mt-md">See All Properties on Saba &amp; Statia</a></p>
+
+      <script>
+        fetch('data/listings.json')
+          .then(response => response.json())
+          .then(data => {
+            const isContract = p => p.detailStatus === 'under-contract';
+            const isHouse = p => p.type === 'villa' || p.type === 'cottage';
+            const listings = data.properties
+              .filter(p => /st\.?\s*eustatius/i.test(p.location || '') && !p.hidden && p.status !== 'sold')
+              .sort((a, b) => isContract(a) - isContract(b) || isHouse(b) - isHouse(a));
+            if (!listings.length) return; // keep the link to the Buy page
+
+            const icon = path => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${path}</svg>`;
+            const feature = (path, text) => `<div class="feature-item">${icon(path)}<span>${text}</span></div>`;
+            const square = '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>';
+            const plural = (n, word) => `${n} ${word}${n !== 1 ? 's' : ''}`;
+
+            const grid = document.getElementById('statiaGrid');
+            grid.innerHTML = '';
+            listings.forEach(p => {
+              const active = !isContract(p);
+              const type = isHouse(p) ? 'House' : p.type.charAt(0).toUpperCase() + p.type.slice(1);
+              const features = isHouse(p)
+                ? feature('<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>', plural(p.bedrooms, 'Bed'))
+                  + feature('<path d="M9 6l6 6-6 6"/>', plural(p.bathrooms, 'Bath')) + feature(square, type)
+                : feature(square, type);
+              const card = document.createElement('a');
+              card.href = `properties/${p.id}/`;
+              card.className = 'property-card fade-in visible';
+              card.style.textDecoration = 'none';
+              card.style.color = 'inherit';
+              card.innerHTML = `
+                <div class="property-image">
+                  <img src="${p.images[0].replace('.r2.dev/', '.r2.dev/thumbs/')}" onerror="this.onerror=null;this.src='${p.images[0]}'" alt="${p.title}, ${type.toLowerCase()} for sale on St. Eustatius" loading="lazy">
+                  ${active ? '<span class="property-badge badge-sale">For Sale</span>' : '<span class="property-ribbon ribbon-contract">Under Contract</span>'}
+                  ${active && p.reduced ? '<span class="property-ribbon ribbon-reduced">Price Reduced</span>' : ''}
+                  ${active && p.new && !p.reduced ? '<span class="property-ribbon ribbon-new">New</span>' : ''}
+                  ${active && p.featured ? '<span class="property-ribbon-featured">★ Featured</span>' : ''}
+                </div>
+                <div class="property-content">
+                  <div class="property-price">${p.priceFormatted}</div>
+                  <h3 class="property-title" style="font-size: 1.25rem;">${p.title}</h3>
+                  <p class="property-location">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="property-village">${p.location}</span>
+                  </p>
+                  <div class="property-features">${features}</div>
+                </div>`;
+              grid.appendChild(card);
+            });
+          })
+          .catch(error => console.error('Error loading Statia listings:', error)); // the Buy page link stays
+      </script>
+    </div>
+  </section>
+
+  <!-- Property on Statia -->
   <section class="our-story-section">
     <div class="our-story-grid">
       <div class="our-story-image fade-in">
-        <img src="images/website-photos/statia-quill-view.jpg" width="1600" height="1069" alt="View across St. Eustatius to The Quill volcano, with the Atlantic coast below">
+        <img src="images/website-photos/st-eustatius-coast.jpg" width="1024" height="768" alt="Coastal village and harbour on St. Eustatius" loading="lazy">
       </div>
       <div class="our-story-content fade-in">
-        <p class="section-label">About the Island</p>
-        <h2>A Hidden Gem of the Caribbean</h2>
-        <p>St. Eustatius — "Statia" to those who know it — is a special municipality of the Netherlands, sharing that status with Saba and Bonaire. At roughly 21 km² and home to around 3,100 residents, it is small, unhurried, and refreshingly uncommercial.</p>
-        <p>The island is crowned by The Quill, a near-perfect green peak whose crater holds a lush tropical rainforest. To the north, the rugged Boven hills meet the sea. Between them sits a gentle central plain where most of island life unfolds.</p>
-        <p>Like Saba, Statia has no high-rises and no crowds — just dramatic scenery, a deep sense of history, and a close-knit community.</p>
+        <p class="section-label">Property on St. Eustatius</p>
+        <h2>Buying or Selling on Statia</h2>
+        <p>Saban Realty works closely with RE/MAX SXM on Statia real estate, alongside our home market of Saba. Whether you want a house, a town property or a piece of land, we can guide you through buying or selling on St. Eustatius with the same local care we bring to Saba.</p>
+        <p>The market is small, so the right property may not be listed yet. Tell us what you are looking for and we will let you know what is available.</p>
+        <p>New to the island? Our <a href="/blog/buying-property-on-st-eustatius/" style="color: var(--color-ocean-light); text-decoration: underline;">guide to buying property on St.&nbsp;Eustatius</a> explains who can buy, how the notary process works and what the market looks like. Our <a href="/blog/saba-vs-st-eustatius/" style="color: var(--color-ocean-light); text-decoration: underline;">Saba vs Statia comparison</a> helps if you are choosing between the two islands.</p>
+        <a href="/contact/" class="btn btn-primary mt-md">Ask About Statia Property</a>
       </div>
     </div>
   </section>
@@ -161,6 +233,22 @@
     </div>
   </section>
 
+  <!-- About the Island -->
+  <section class="our-story-section">
+    <div class="our-story-grid">
+      <div class="our-story-image fade-in">
+        <img src="images/website-photos/statia-quill-view.jpg" width="1600" height="1069" alt="View across St. Eustatius to The Quill volcano, with the Atlantic coast below">
+      </div>
+      <div class="our-story-content fade-in">
+        <p class="section-label">About the Island</p>
+        <h2>A Hidden Gem of the Caribbean</h2>
+        <p>St. Eustatius — "Statia" to those who know it — is a special municipality of the Netherlands, sharing that status with Saba and Bonaire. At roughly 21 km² and home to around 3,100 residents, it is small, unhurried, and refreshingly uncommercial.</p>
+        <p>The island is crowned by The Quill, a near-perfect green peak whose crater holds a lush tropical rainforest. To the north, the rugged Boven hills meet the sea. Between them sits a gentle central plain where most of island life unfolds.</p>
+        <p>Like Saba, Statia has no high-rises and no crowds — just dramatic scenery, a deep sense of history, and a close-knit community.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- History / Oranjestad -->
   <section class="discover-saba-section">
     <div class="discover-saba-grid">
@@ -170,27 +258,10 @@
         <p>Statia's capital, Oranjestad, splits into a clifftop Upper Town and a seaside Lower Town, linked by a historic cobbled path. Above it all stands Fort Oranje, looking out over the anchorage where hundreds of ships once moored.</p>
         <p>It was from that fort, on 16 November 1776, that St. Eustatius became the first foreign territory to formally salute the flag of the new United States — the event still remembered today as the "First Salute."</p>
         <p>Wander Oranjestad now and you'll find museums, restored warehouses, and quiet streets where that long history is never far from view.</p>
-        <p><strong>16 November 2026 marks 250 years since that salute.</strong> Statia commemorates the anniversary with a week of events from the 10th to the 16th — themed &ldquo;The Statia Spirit Perseveres, Saluting 250 Years&rdquo; — closing with the main ceremony at Fort Oranje, where the guns answered.</p>
+        <p><strong>16 November 2026 marked 250 years since that salute.</strong> Read more in our <a href="/blog/statia-day-first-salute/" style="color: var(--color-ocean-light); text-decoration: underline;">story of the First Salute and Statia Day</a>.</p>
       </div>
       <div class="discover-saba-image fade-in">
         <img src="images/website-photos/st-eustatius-oranjestad.jpg" width="1000" height="562" alt="Oranjestad, St. Eustatius, with the green peak of The Quill behind" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- Property on Statia -->
-  <section class="our-story-section">
-    <div class="our-story-grid">
-      <div class="our-story-image fade-in">
-        <img src="images/website-photos/st-eustatius-coast.jpg" width="1024" height="768" alt="Coastal village and harbour on St. Eustatius" loading="lazy">
-      </div>
-      <div class="our-story-content fade-in">
-        <p class="section-label">Property on St. Eustatius</p>
-        <h2>Buying or Selling on Statia</h2>
-        <p>Saban Realty works closely with RE/MAX SXM to handle property on St. Eustatius alongside our home market of Saba. From hillside homes and town houses to land parcels and investment opportunities, we can guide you through a Statia purchase or sale with the same local care we bring to Saba.</p>
-        <p>If you're considering Statia — whether as a home, a second home, or an investment — we're glad to talk it through and point you toward what's currently available.</p>
-        <p>New to the island? Our <a href="/blog/buying-property-on-st-eustatius/">guide to buying property on St.&nbsp;Eustatius</a> walks through who can buy, how the notary process works and what the market looks like — and our <a href="/blog/saba-vs-st-eustatius/">Saba vs Statia comparison</a> helps if you are weighing the two islands.</p>
-        <a href="/contact/" class="btn btn-primary mt-md">Ask About Statia Property</a>
       </div>
     </div>
   </section>
@@ -308,7 +379,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 Saban Realty. All rights reserved.</p>
+        <p>&copy; 2025 Saban Realty. All rights reserved. &middot; <a href="/privacy/">Privacy Policy</a></p>
       </div>
     </div>
   </footer>

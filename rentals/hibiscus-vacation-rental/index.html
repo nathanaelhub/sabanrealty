@@ -539,7 +539,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 Saban Realty. All rights reserved.</p>
+        <p>&copy; 2025 Saban Realty. All rights reserved. &middot; <a href="/privacy/">Privacy Policy</a></p>
       </div>
     </div>
   </footer>
@@ -584,6 +584,12 @@
         if (property) {
           renderProperty(property, propertyType);
           renderExploreMore(data, property, propertyType);
+          // Deep-link from the listing cards' "Video tour" pill: the video section is
+          // built dynamically, so scroll to it once it exists in the DOM.
+          if (location.hash === '#video-tour') {
+            const vt = document.getElementById('video-tour');
+            if (vt) requestAnimationFrame(() => vt.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+          }
         } else {
           showNotFound();
         }
