@@ -7,7 +7,7 @@ Exit code 0 = all pass. Prints PASS/FAIL per check.
 Checks: listings.json parse, generated listing pages match listings.json
 (regenerated in memory), sitemap XML + filesystem consistency, JSON-LD validity on every page, noindex isolation (engine yes / generated
 pages no / redirect stubs yes), CSS brace balance + min sync heuristic,
-wording the owner has ruled out (English and Dutch),
+wording the owner has ruled out (English and Dutch), footer links and year the same on every page,
 internal broken-link sweep (spins its own local server, honors <base href>).
 """
 import glob
@@ -165,6 +165,24 @@ worded = [f"{f}: {h}" for f in word_files
 samples = ["op het vulkaaneiland Saba", "a volcanic island", "in Hell&rsquo;s Gate", "Hells Gate"]
 check("wording check catches its own samples", all(_ruled_out(s) for s in samples) and not _ruled_out("The Quill volcano"))
 check(f"no ruled-out wording ({len(word_files)} files)", not worded, "; ".join(worded[:5]))
+
+# ---------- 5c. every footer carries the same links and year ----------
+FOOTER_LINKS = {"/buy/", "/rent/", "/sell/", "/about/", "/st-eustatius/", "/blog/", "/contact/",
+                "/wonen-op-saba/", "/privacy/", "/terms/"}
+footer_bad, footer_years, n_foot = [], set(), 0
+for f in subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "*.html"], text=True).split("\n"):
+    fm = f and os.path.exists(f) and re.search(r"<footer.*?</footer>", open(f, encoding="utf-8").read(), re.S)
+    if not fm:
+        continue
+    n_foot += 1
+    missing = FOOTER_LINKS - set(re.findall(r'href="(/[^"]*)"', fm.group(0)))
+    if f == "wonen-op-saba/index.html":
+        missing.discard("/wonen-op-saba/")   # the Dutch page does not link to itself
+    if missing:
+        footer_bad.append(f"{f} lacks {sorted(missing)}")
+    footer_years.update(re.findall(r"&copy; (\d{4})", fm.group(0)))
+check(f"every footer has the same links ({n_foot} pages)", n_foot > 40 and not footer_bad, "; ".join(footer_bad[:3]))
+check("every footer shows the same copyright year", len(footer_years) == 1, str(sorted(footer_years)))
 
 # ---------- 6. broken internal links (local server) ----------
 srv = subprocess.Popen([sys.executable, "-m", "http.server", "8899"],
