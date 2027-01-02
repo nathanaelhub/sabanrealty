@@ -7,6 +7,7 @@ Exit code 0 = all pass. Prints PASS/FAIL per check.
 Checks: listings.json parse, generated listing pages match listings.json
 (regenerated in memory), sitemap XML + filesystem consistency, JSON-LD validity on every page, noindex isolation (engine yes / generated
 pages no / redirect stubs yes), CSS brace balance + min sync heuristic,
+wording the owner has ruled out (English and Dutch),
 internal broken-link sweep (spins its own local server, honors <base href>).
 """
 import glob
@@ -144,6 +145,26 @@ mincss = open("css/styles.min.css").read()
 sample = re.findall(r"(?m)^\.([a-zA-Z][\w-]+)\s*[,{]", css)
 missing_min = [c for c in set(sample) if c not in mincss]
 check("styles.min.css in sync (all top-level classes present)", not missing_min, str(sorted(missing_min)[:8]))
+
+# ---------- 5b. wording the owner has ruled out, in every language the site publishes ----------
+# "volcano" / "vulkaan" is not used about Saba; St. Eustatius' Quill may be called one.
+# The village is Zion's Hill, not Hell's Gate.
+def _ruled_out(text, statia_page=False):
+    hits = []
+    for s in re.split(r'[.!?<>"]', text):
+        if re.search(r"volcan|vulka", s, re.I) and not statia_page and not re.search(r"quill|statia|eustatius", s, re.I):
+            hits.append(s.strip()[:90])
+        if re.search(r"hell(['’]|&rsquo;|&#39;|&#x27;)?s[\s-]+gate", s, re.I):
+            hits.append(s.strip()[:90])
+    return hits
+
+
+word_files = real_pages() + ["data/listings.json", "js/main.min.js"]
+worded = [f"{f}: {h}" for f in word_files
+          for h in _ruled_out(open(f, encoding="utf-8").read(), "eustatius" in f and "saba" not in f)]
+samples = ["op het vulkaaneiland Saba", "a volcanic island", "in Hell&rsquo;s Gate", "Hells Gate"]
+check("wording check catches its own samples", all(_ruled_out(s) for s in samples) and not _ruled_out("The Quill volcano"))
+check(f"no ruled-out wording ({len(word_files)} files)", not worded, "; ".join(worded[:5]))
 
 # ---------- 6. broken internal links (local server) ----------
 srv = subprocess.Popen([sys.executable, "-m", "http.server", "8899"],
