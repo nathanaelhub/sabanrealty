@@ -62,6 +62,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://sabanrealty.com/blog/living-on-saba/</loc>
+    <lastmod>2027-01-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://sabanrealty.com/blog/bonaire-vs-st-eustatius-vs-saba/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
